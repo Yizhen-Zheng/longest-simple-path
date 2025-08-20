@@ -1,18 +1,80 @@
-### problem definition:
+# 最長片道きっぷの旅 - 解答
 
-- This problem can be cassified as a longest simple path
+## 問題
 
-### thinking process:
+鉄道路線網において、同じ駅を 2 回通ることなく、最も長い距離を片道きっぷで移動できる経路を求める問題です。
 
-- we need to record visited nodes, current node
-- a bitmask can store visited nodes more efficiently
-  - pros: efficient for small node numbers(32, 64)
-  - can be slow with growing digits, need special handling in other languages(e,g,an array of bitset)
+## 解答アプローチ
 
-### approaches:
+### 1. 総当たり法 (`brute-force.py`)
 
-#### DP:
+**アルゴリズム**: DFS で全パターン探索
 
-- break down into subproblem: the max len ends at currrent node
-- mask: has n digit, each digit represents a station ID(0 not visited,1 visited)
-- in the db table, every node holds its maximum result when ends with it
+**特徴**:
+
+- すべての可能な経路を列挙して最適解を見つける
+- 計算量が一番大きい
+- Time complexity: O(n!)
+- Space complexity:O(n)
+
+**動作原理**:
+各駅を出発点として、訪問済み駅を避けながら DFS ですべての経路を探索し、最大距離の経路を記録する。
+
+### 2. 分枝限定法 (`branch_bound.py`)
+
+**アルゴリズム**: 分枝限定法による最適化探索
+
+**特徴**:
+
+- 上界値を計算して無駄な探索（必ず今まで見つかった最大値に劣る結果）を枝刈りする
+- 総当たり法よりも高速だが、最悪の場合は同程度
+- Time complexity: O(n!)
+- Space complexity:O(n)
+
+**動作原理**:
+各分枝で残りの最大可能距離（上界）を計算し、現在の最適解を超えられない分枝を除外して探索を効率化する。
+
+### 3. ダイナミックプログラミング (`dp.py`)
+
+**アルゴリズム**: ビットマスクを用いた動的プログラミング
+
+**特徴**:
+
+- 時間計算量: O(2^n × n^2)
+- Time complexity: O(2^n x n^2) (2^n: 2^n possible masks in total, n^2: up to n^2 edges)
+- Space complexity:O(2^n x n) (dp table, 2^n columns, n rows; parent table: n)
+- 重複計算を回避
+- ノード数が 32 を超える場合は遅くなり、Python 以外の言語にはビットマスクに工夫が必要
+
+**動作原理**:
+ビットマスクで訪問済み駅の集合（Bitset）を記録し、各状態での最大距離をテーブルにメモする。部分問題（Subproblems）の最適解を組み合わせて全体の最適解を構築する。
+
+## 使用方法
+
+各ファイルは標準入力から鉄道路線データを受け取り、標準出力に最長経路を出力します。
+
+```bash
+# 入力例をファイルから読み込む場合
+python3 brute-force.py < input.txt
+python3 branch_bound.py < input.txt
+python3 dp.py < input.txt
+```
+
+### 入力フォーマット
+
+```
+始点ID, 終点ID, 距離
+1, 2, 8.54
+2, 3, 3.11
+3, 1, 2.19
+```
+
+### 出力フォーマット
+
+```
+最長経路の駅IDを順番に出力
+1
+2
+3
+4
+```
