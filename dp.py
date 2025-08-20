@@ -104,9 +104,7 @@ def parse_input() -> list[int, int, float]:
 
 if __name__ == '__main__':
     arr = parse_input()
-    # solution 2:
     n, adj, id_to_idx, idx_to_id = construct_zero_based_adj_list(arr)
-    tabulation(n, adj)
     best_end, max_weight, parent = tabulation(n, adj)
     # reconstruct and convert path indices back to original station IDs for output.
     path = reconstruct_path(parent, best_end, idx_to_id)

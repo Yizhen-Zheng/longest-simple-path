@@ -30,7 +30,7 @@ def brute_force(graph: defaultdict[int, tuple[int, float]], nodes: set[int]):
     return max_len, best_path
 
 
-def construct_adj_list(arr: list[int, int, float]) -> list[defaultdict[int, tuple[int, float]], set[int]]:
+def construct_adj_list(arr: list[int, int, float]):
     '''
     args:
         parsed text input
@@ -76,8 +76,7 @@ def parse_path(path: dict[int, int]):
 
 if __name__ == '__main__':
     arr = parse_input()
-    # solution 1: brute-force
     graph, nodes = construct_adj_list(arr)
-    max_len, path = brute_force(graph, nodes)
-    ans = parse_path(path)
-    print('\r\n'.join(list(map(str, ans))))
+    max_weight, best_path = brute_force(graph, nodes)
+    ans = parse_path(best_path)
+    sys.stdout.write('\r\n'.join(list(map(str, ans))))
