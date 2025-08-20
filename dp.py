@@ -46,8 +46,9 @@ def tabulation(n, adj: dict[int, list[tuple[int, float]]]):
 def reconstruct_path(parent: dict[tuple[int, int], tuple[int, int]], end: tuple[int, int], idx_to_id: dict[int, int]):
     '''
     args:
+        the parent dictionary
     return:
-
+        array of station ID
     '''
     path = []
     cur = end  # pointer
@@ -61,10 +62,10 @@ def reconstruct_path(parent: dict[tuple[int, int], tuple[int, int]], end: tuple[
 
 def construct_zero_based_adj_list(edges: list[int, int, float]):
     '''
-    Args:
+    args:
         edges: A list of edges, e.g., [[1, 2, 8.54], [2, 3, 3.11]]
 
-    Returns:
+    returns:
         A tuple containing:
         - n (int): The number of unique nodes.
         - adj (dict): An adjacency list where adj[u] = [(v, weight), ...].

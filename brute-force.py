@@ -50,7 +50,7 @@ def construct_adj_list(arr: list[int, int, float]):
 def parse_input() -> list[int, int, float]:
     '''
     return:
-        parsed text input
+        parsed text input to structured int and float
     '''
     lines = sys.stdin.read().strip().split('\n')
     arr = [list(map(str.strip, line.split(',')))for line in lines]
@@ -79,4 +79,4 @@ if __name__ == '__main__':
     graph, nodes = construct_adj_list(arr)
     max_weight, best_path = brute_force(graph, nodes)
     ans = parse_path(best_path)
-    sys.stdout.write('\r\n'.join(list(map(str, ans))))
+    sys.stdout.write('\r\n'.join(list(map(str, ans))) + '\r\n')

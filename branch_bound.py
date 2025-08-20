@@ -2,13 +2,17 @@ import sys
 from collections import defaultdict
 
 
-def branch_bound(graph: defaultdict[int, tuple[int, float]], nodes: set[int], max_weight):
+def branch_bound(graph: defaultdict[int, tuple[int, float]]):
     '''
+    args:
+        graph: the dict as adj list
+
+    return:
 
     '''
     global_max_weight = -1
     best_path = []
-    n = len(nodes)
+    n = len(graph.keys())
 
     def upper_bound(current_u: int, visited: set):
         nonlocal global_max_weight, best_path, n
@@ -18,7 +22,7 @@ def branch_bound(graph: defaultdict[int, tuple[int, float]], nodes: set[int], ma
         for v, weight in graph[current_u]:
             if v not in visited:
                 available_edges.append(weight)
-        for node in nodes:
+        for node in graph:
             if node not in visited:
                 available_edges.extend(w for _, w in graph[node])
         # an optimistic upper bound
@@ -45,7 +49,7 @@ def branch_bound(graph: defaultdict[int, tuple[int, float]], nodes: set[int], ma
                 visited.remove(v)
                 path.pop()
 
-    for start in nodes:
+    for start in graph:  # try start from every node
         visited = {start}
         path = [start]
         dfs(start, visited, path, 0)
@@ -62,21 +66,16 @@ def construct_adj_list(arr: list[int, int, float]):
         node: a set of all nodes
     '''
     graph = defaultdict(list)
-    nodes = set()
-    max_weight = defaultdict(float)
 
     for u, v, weight in arr:
-        nodes.add(u)
-        nodes.add(v)
         graph[u].append((v, weight))
-        max_weight[u] = max(max_weight[u], weight)
-    return (graph, nodes, max_weight)
+    return graph
 
 
 def parse_input() -> list[int, int, float]:
     '''
     return:
-        parsed text input
+        parsed text input to structured int and float
     '''
     lines = sys.stdin.read().strip().split('\n')
     arr = [list(map(str.strip, line.split(',')))for line in lines]
@@ -87,6 +86,6 @@ def parse_input() -> list[int, int, float]:
 
 if __name__ == '__main__':
     arr = parse_input()
-    graph, nodes, max_weight = construct_adj_list(arr)
-    global_max_weight, best_path = branch_bound(graph, nodes, max_weight)
-    sys.stdout.write('\r\n'.join(list(map(str, best_path))))
+    graph = construct_adj_list(arr)
+    global_max_weight, best_path = branch_bound(graph)
+    sys.stdout.write('\r\n'.join(list(map(str, best_path))) + '\r\n')
